@@ -9,8 +9,9 @@ Distilled from five real solo-dev campaigns run with an AI party, one per lifecy
 | C | Major content pivot | Idle RPG full concept pivot: research → 300+ art assets → wiring → hardening |
 | D | Web live service | Browser game platform with **no local runtime** — deploy-to-verify loop on the live server |
 | E | Live MMO expansion | 4 characters + 4 dungeons + 4 biomes added to a running MMO with backward-compat constraints |
+| F | New game 0→1, party-run | A strategy title taken from concept to a playable campaign by the party itself — the first campaign where these playbooks, not a human specialist, held the doctrine |
 
-A rule made core doctrine only if the owner had to enforce it in **three or more** of these campaigns. Everything narrower is in the "special patterns" section at the end.
+A rule made core doctrine only if the owner had to enforce it in **three or more** of these campaigns. Everything narrower is in the "special patterns" section at the end. Campaign F's entries are mostly **boundaries on existing rules** rather than new ones: a rule the party applies mechanically shows its missing limits the first time nobody is there to temper it.
 
 ---
 
@@ -22,8 +23,9 @@ A rule made core doctrine only if the owner had to enforce it in **three or more
 - **C**: The AI reported a generation batch "complete" from a log's exit 0; physical inspection showed no run had actually happened since the last interruption and two failures were never regenerated. Rule: completion is judged by opening the artifacts (files, pixels, counts), and by domain result markers ("N ok / 0 failed", "0 compile errors") — batch runs returned exit 0 while actually aborting midway.
 - **D**: The decisive event of the whole project — the owner asked "can't you look at the browser yourself and give feedback?" and the headless-screenshot self-verification loop was born on the spot, becoming the standard cycle (deploy → screenshot → fix). For logged-in pages, the AI minted a test session server-side (secret never leaves the server) to see past the login wall.
 - **E**: Every batch closes with a verification checklist (migration counts, import settings, bundle format scan, log error scan, ScriptableObject value diff) before the final report.
+- **F** (the missing upper bound): with the rule applied by the party rather than by a human weighing cost, it ran unbounded — an eight-shot full-build sweep after a numbers-only change, until the owner interrupted with "why do you keep building and running the game? where does that come from?" The rule was right and the application was wrong: a rule with no ceiling converts the owner's wall-clock into ceremony, and the owner pays for the sweep in waiting, not the party. The grading table (deterministic gate / one shot / full sweep) came out of that session and is now part of the rule itself — the party names the grade so the owner can move the line once instead of asking again.
 
-**Violation cost**: repeated owner rage, silent half-done batches, a week of art built on unverified assumptions. This is the #1 most-repeated correction across all five campaigns.
+**Violation cost**: repeated owner rage, silent half-done batches, a week of art built on unverified assumptions. This is the #1 most-repeated correction across all five human-led campaigns — and, unbounded, the first rule to become a cost of its own.
 
 ### 2. Enumerate before you build
 - **E** (origin, strongest): Before adding 4 dungeons, a parallel survey mapped every hardcoded `COUNT = 20`, the `entries.Length != COUNT → reject` gates scattered across client files, and the `dungeon_id = array index + 1` scheme — which surfaced that two special dungeons lived *outside* the array, so naive append would collide slots. The survey also exposed the hidden max-workload item: each generic dungeon boss is a full new character. Both became explicit decisions **before** code.
@@ -43,6 +45,7 @@ A rule made core doctrine only if the owner had to enforce it in **three or more
 - **E**: "Don't go all at once — cut it up": one character generated and approved before the batch of four; sample-then-batch as standing rule.
 - **A**: Day one was mostly pipeline debugging on single images; mass biome/monster production only started once the pipeline held. The payoff: a full theme swap (total reskin) later cost half a day.
 - **D**: Expensive generation (≈25 min/asset) made the owner explicitly forbid regeneration when post-processing sufficed — same economy, different lever.
+- **F** (the shortcut that voids the run): a compute worker was verified locally by pointing it at an already-installed engine directory, so its first-run auto-download never executed once. In the field that path died on the spot (the CDN rejected the default client user-agent), and the exception climbed the async gather and took the unrelated production loop on that machine down with it. Two rules: the one-through run must take the real first-run path in a clean environment, and a side feature co-tenanted on a running service must not be able to throw into its host loop.
 
 ### 5. Minimal delta by default; rewrite is an owner verdict
 - **B**: "The axe just needed a small angle tweak from the earlier pose — what are you doing?" after the AI began rebuilding a grip from scratch. The opposite verdict also exists — "this terrain is a patchwork, delete the river and redo it from zero" — and the deciding party in both directions was the owner, never the AI.

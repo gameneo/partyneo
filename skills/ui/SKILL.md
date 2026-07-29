@@ -28,6 +28,15 @@ Layout: no magic-number absolute placement — LayoutGroups only; info top / act
 
 Process for any significant UI: diagnose the current problem concretely → when real trade-offs exist, put up an **option board** (canonical rule: director skill, Decision tiers) — 2–4 genuinely different layout directions, rendered as screenshots not described in prose, one **marked recommendation** with a one-line reason (approving it costs the user one word; don't force a pick) — routine screens skip the board entirely: build the recommended pattern and let the screenshot be the approval gate → implement → polish sizes/alignment → verify (below). No one-shot dumps.
 
+## Screen flow (settle it before the second screen exists)
+
+Which screens exist and which edges connect them is a **graph, and it belongs in the charter** next to the frame decision — not something discovered one screen at a time. Draw it, get it approved once (Tier 2), and make every new screen declare its entry and its exit against it. Two rules carry most of the weight:
+
+- **Each screen has exactly one exit the player would call "back".** A second door is a defect even when it is the convenient thing to code — duplicate exits drift apart, and the owner reads the extra one as the system not knowing where the player is. A mid-activity door back to home is the usual offender ("why is there a way out of the match into the lobby?").
+- **A session is a one-way loop**: home → setup → activity → result → home. The result screen *is* the return path; dismissing it lands the player home. Anything that lets a player leave the middle of an activity is an explicit owner decision (abandon/forfeit semantics, scoring consequences), never a convenience button.
+
+The entry end of the graph is engine work — the shipped scene order boot → title/loading → home (engine skill, Ground rules). A game that opens directly on its gameplay screen has no front end, and every owner who has shipped before will say so on first launch.
+
 ## Localization-ready from day one
 
 Target languages are a charter decision (propose a default set from the game's market; the owner approves), but the architecture never waits for that answer: **all player-facing text routes through a string table (key → text) from the very first screen**, even while only one language ships — retrofitting keys onto hundreds of hardcoded literals is the classic trap. Adding a language must cost one file/column + a glyph check, nothing else.

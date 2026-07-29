@@ -12,6 +12,10 @@ Open this when pixels are wrong or a perf gate failed — not before.
 4. **Renderer/pass mismatch** — 2D Renderer reads only the `Universal2D` pass: 3D shaders on sprites (or particles under a 2D renderer) go purple. Match renderer type to content.
 5. **Legacy particle shaders (BiRP)** — map `Particles/Additive|Alpha Blended|Standard Unlit → URP/Particles/Unlit` (`Standard Surface → Particles/Lit`), then restore transparency: `renderQueue 3000`, transparent surface keyword, original blend modes. **Skip shaders that ship their own URP support** (asset-pack ubershaders with scripted importers) — "fixing" them breaks them.
 
+## 2.5D layering (sprites standing in a 3D-ish scene)
+
+**`sortingOrder` outranks camera distance** — a sprite renderer does not fall behind something merely because it is farther away. Put a standing horizon/panorama backdrop on a *negative* order and every ground decal at order 0 will paint over it, erasing the entire distance in a shot that looks like the backdrop failed to load. Assign one order band up front and keep it in the charter's render notes: floor decals lowest, standing backdrop above them, standing actors above that (e.g. ≤6 / 7 / 10). A billboard aligned to the camera's travel axis also vanishes edge-on — cut narrow segments from the texture's middle and overlap two of them across the cell boundary so the run reads as continuous.
+
 ## Color, VFX, camera
 
 Tint particles via `startColor` only, preserving original alpha (material swaps break pack shaders; alpha-zeroing tints are a classic invisible-VFX cause). Camera background/clearFlags can be overridden *outside code* (scene asset, per-camera URP data) — when a rogue background color survives a code grep, enforce over **all** cameras. ACES tonemapping washes out saturated styles → prefer Neutral + saturation for stylized games; bloom defaults to high threshold (~0.9) + low intensity (~0.5) so only true highlights glow.

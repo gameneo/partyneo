@@ -11,6 +11,8 @@
 - Frame-style 9-slices have an outer edge **and an inner line**; content must sit inside the inner line.
 - Border render width ≈ `spriteBorder / (pixelsPerUnit/100) / ppuMultiplier` UI px (ppu1≈90px, ppu3.4≈26, ppu5≈18). Give content that much inset, or raise ppu to thin the border.
 - Short elements (rows/chips/buttons) need higher ppu (≈3.4/4.5/2.2) or the border corners ovalize. Top-anchored icons and bottom bars are the usual victims.
+- **A generated frame image does not have its border on the texture edge — measure the alpha before slicing.** Source art typically carries transparent margin (e.g. 20px sides / 23px top-bottom) and often an ornament that overhangs the bar (a top plate 28px below its own edge). Dropped straight onto the element rect it reads as "a frame floating inside a background", and the ornament eats the first line of text. Measure the alpha span programmatically, expand the overlay rect by the margin (times the ppu multiplier), and pad interior text by the ornament's overhang depth.
+- **Border sum must fit the element.** Top + bottom border exceeding the element height makes the slices overlap and collapse into what looks like a double bar; either raise `pixelsPerUnitMultiplier` to shrink the border or don't put that frame on that height.
 
 ## Text language
 - All UI strings in the user's target language, spelled out — no abbreviations from dev jargon: `Lv.30→레벨 30`, `XP→경험치`, `HP→체력`, `ATK→공격력`; units too (`/분`, `골드`, `초`, `개`). Replace in **both** builder label strings and runtime format strings. Proper nouns/brands exempt.

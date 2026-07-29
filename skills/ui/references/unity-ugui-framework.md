@@ -17,6 +17,7 @@ The proven Unity implementation of the ui skill's framework principles. On Godot
 - Scroll viewports need a raycast-target `Image` (transparent GOs don't receive drag).
 - Gauge fills on sprite-less `Image` must be anchor-based (`anchorMax.x = ratio`), not `type=Filled` (sprite-less `Filled` draws a full quad).
 - Small buttons get an invisible ±20px HitArea child (`ApplyTouchPadding`).
+- **Never serialize a runtime-created `Sprite` into a scene.** A sprite built in an editor script with `Sprite.Create` is a temporary object, not an asset — assigning it to a scene object writes a reference that survives in the editor and is null in the build, so the skin looks correct right up until you ship. Wire the scene with empty `Image`s only and apply the skin at runtime (`Awake` → load from `Resources`/addressables → assign). The same rule covers any generated texture, material, or mesh: the scene stores addresses, never instances.
 - **`ContentSizeFitter` + nested `LayoutGroup` don't resolve on the frame you build them** — sizes read 0/stale, so padding and alignment look wrong on screen while the code is "correct". After building or mutating layout-driven children, call `LayoutRebuilder.ForceRebuildLayoutImmediate(rect)` innermost-out (or defer reads one frame); never trust a same-frame read of a layout-driven size. This is the #1 cause of "the numbers are right but the screen is wrong".
 
 ## Panel template (the one pattern to repeat)

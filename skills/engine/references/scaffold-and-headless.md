@@ -33,6 +33,12 @@ bash `grep -c "error CS" unity_build.log` · PowerShell `(Select-String -Path un
 **Freshness gate (never skip):** record `buildStart` before launching; after exit 0, the newest artifact's mtime must be **after** `buildStart` — otherwise the wrapper never really ran Unity → fail. Mirror the same check inside the build method (exe/output/catalog timestamps). Wrapper + editor = double gate.
 
 Multi-platform switching cost: keep `Library` as an NTFS junction and swap platform-specific backups by rename, tracked with a `.platform_marker` file — avoids the reimport storm on Win↔Android flips.
+
+**Host-shell traps (Windows PowerShell 5.1 — the default shell on most owner machines).** These bite every party member, not just engine work:
+- `&` on a GUI-subsystem exe returns instantly with an empty exit code (above) — `Start-Process -Wait -PassThru`.
+- **Double quotes inside a here-string reach native exes split.** `git commit -m @'...'@` whose message contains `"` arrives as multiple arguments and dies on a pathspec error. Use a quote style the shell won't re-tokenize (corner brackets, or no quotes) in commit messages and other native-exe arguments.
+- **`ConvertTo-Json` unrolls single-element nested arrays**: `@(@("B",@(4,4)))` will not serialize as `[["B",[4,4]]]`. Write API test bodies as JSON string literals instead of building them from PowerShell collections.
+
 ## MCP notes (editor bridge)
 
 - `execute_code` may be broken (mono path-length bug) — don't fight it. Runtime checks = resident verify-menu utilities + line-by-line `Debug.Log` + `read_console` (multiline logs return only the first line — split them).
@@ -43,6 +49,9 @@ Multi-platform switching cost: keep `Library` as an NTFS junction and swap platf
 - Repeated Play verification consumes saves/seeds — run a `DebugReset()` first for determinism.
 
 Standard screenshot verification sequence: refresh(all) → console clean → [edit mode] run baker/builder menu → set the tab/state to verify → Play → ScreenCapture → Read PNG → stop → restore state → save scene.
+
+**Let asynchronous state settle before the shutter.** Any screen fed by a network/analysis backend renders a *pending* state until the reply lands, and driving it with scripted input queues those requests serially — the last one arrives seconds after the last input. A shot taken too early captures "calculating…" and reads as a missing feature, sending you to debug rendering that was never broken. Measure the real settle time on the heaviest sequence and wait past it (one measured loop went 6s → 20s after a 19-input burst); better, poll for the ready marker instead of sleeping.
+
 ## Editor script catalogue
 
 Anything a human would click, write as an `Assets/Editor/` script with a `[MenuItem]` **and** a static batch entry point:
