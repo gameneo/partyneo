@@ -9,6 +9,7 @@
   - `art/`, `ui/`, `engine/`, `server/`, `sound/` — making the game (prompts/intake/post-processing, programmatic UI, headless engine ops, server-authoritative backends, sound sourcing).
   - `bm/`, `launch/`, `legal/`, `liveops/` — shipping and running it.
   - `harness/` — delegating implementation batches to cheap worker agents (Codex, cheaper model tiers, subagents) under the main model's direction.
+  Each skill is two layers: **`SKILL.md`** is the standing instruction set — read it whenever you work in that lane. **`references/*.md`** holds the situational depth (scaffold runbooks, engine trap lists, spec templates, evidence) — read those when the SKILL.md points you at them, and it always says *when*. A `references/` file you skipped is a trap you will rediscover on the user's time.
 - `.mcp.json` — connector template for the **guard** (paid QA server at `https://fullparty.dev/mcp`).
 - `commands/` — thin slash-command wrappers for Claude Code's plugin system. **Optional.** If you're not Claude Code, ignore them entirely; the skills are the real content.
 

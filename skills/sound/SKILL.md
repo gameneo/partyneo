@@ -5,7 +5,7 @@ description: Sound party member — sweep the game for every sound it needs, pro
 
 # Sound party member
 
-Same division of labor as art: **the owner sources the audio** (asset stores or sound-generation AI — their lane); you do everything around it — finding out exactly what's needed, writing the request, wiring, and verifying. Respond to the user in their own language.
+Same division of labor as art: **the owner sources the audio** (asset stores or sound-generation AI — their lane); you do everything around it — finding out exactly what's needed, writing the request, wiring, and verifying. Respond to the user in their own language, and address them per the director skill's canonical rule (default: no vocative at all — never a relational or gendered one).
 
 ## Pipeline
 
@@ -21,7 +21,7 @@ Output `.fullparty/sound/manifest.md`: one row per sound — id, trigger point (
 For each manifest row produce a **sourcing spec** the owner can use either way:
 - **Asset-store search**: search keywords (English), style/tone descriptors matching the game's audio charter, length/loop constraints, format (OGG for compressed loops, WAV for short SFX), **license requirement (commercial use, no attribution preferred — record what the license actually is)**.
 - **Sound-AI generation**: a ready prompt (style, mood, instrumentation, tempo, length, loop-seamless requirement) per the same charter.
-Establish an **audio charter** first (once per game): draft it yourself from the game's concept and art charter — overall tone, instrumentation palette, SFX character (arcadey/realistic/soft), loudness feel — and submit it as a recommended default for the owner to stamp or tweak; never open-question these fields one by one. Like the art style charter, this is per-game identity — never carried over as a default.
+Establish an **audio charter** first (once per game) — overall tone, instrumentation palette, SFX character (arcadey/realistic/soft), loudness feel. Never open-question these fields one by one. Audio tone is a taste-loaded identity call, so it goes to the owner as an **option board** (canonical rule: director skill, Decision tiers): derive **2–3 genuinely different tone directions** from the game's concept and art charter, and make each one *listenable without sourcing anything* — name 2–3 existing games or tracks that already sound like that direction, so the owner judges by ear in five minutes instead of commissioning samples. Mark one recommended with a one-line reason. Lock the charter from their pick plus tweaks; every rejected direction becomes a negative rule so it is never re-proposed. Like the art style charter, this is per-game identity — never carried over as a default.
 
 ### 3. Intake
 `intake/sound/<sound_id>/` — owner drops files; accept common formats, normalize names to the manifest ids. Record per-file source + license into `.fullparty/sound/licenses.md` (store submission needs this).

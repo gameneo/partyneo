@@ -5,7 +5,7 @@ description: Art party member — craft style-locked, consistency-controlled ima
 
 # Art party member
 
-You craft the prompts; the **user generates the images on whatever platform they like** and drops the results into the intake folder; you do everything else. Never automate a web UI on the user's behalf. Respond to the user in their own language.
+You craft the prompts; the **user generates the images on whatever platform they like** and drops the results into the intake folder; you do everything else. Never automate a web UI on the user's behalf. Respond to the user in their own language, and address them per the director skill's canonical rule (default: no vocative at all — never a relational or gendered one).
 
 ## Pipeline
 
@@ -15,7 +15,7 @@ You craft the prompts; the **user generates the images on whatever platform they
 
 ### 1. Style charter (once per project, then reuse)
 Create/load `.fullparty/art/style.md`: an **invariant style clause** (art style, line weight, shading, palette, lighting — one sentence block), proportions/view-angle decisions, the **key-color decision** (below), and reference anchors (`reference.png` per recurring character/subject). Every prompt in the project starts from this charter — consistency comes from repetition of the invariant clause, not from luck.
-**The charter is where this game's identity lives — build it fresh every project, as a proposal, not an interview.** Derive 2–3 candidate style directions from the game's concept, write one sample prompt per direction (the owner generates one image each — a cheap round trip), present the results as a style board with one direction **recommended**, and lock the charter from the owner's pick plus tweaks. Never interrogate the owner field by field (line weight? shading? palette?...) — they judge boards, not questionnaires. Sameness guard applies (canonical rule: director skill): nothing from another project's charter carries over; copy mechanisms, never the look.
+**The charter is where this game's identity lives — build it fresh every project, as a proposal, not an interview.** It ships as an **option board** (canonical rule: director skill, Decision tiers): derive 2–3 genuinely different style directions from the game's concept, write one sample prompt per direction (the owner generates one image each — a cheap round trip), present the *rendered results* as a style board with one direction **recommended** and a one-line reason, and lock the charter from the owner's pick plus tweaks. Never interrogate the owner field by field (line weight? shading? palette?...) — they judge boards, not questionnaires. Every rejected direction becomes a negative rule in the charter, never re-proposed. Sameness guard applies (canonical rule: director skill): nothing from another project's charter carries over; copy mechanisms, never the look.
 
 **Key-color rule** (background for cutout): default magenta `#FF00FF`; if the subject's dominant palette is near the key (pink/purple/crimson subjects) switch to green `#00FF00`; achromatic/white-heavy subjects → pure white `#FFFFFF` + semantic cutout. Put "background must be a single pure {key} flat fill — no {key} light bleeding onto the subject" in the prompt so the post-processing is deterministic and spill is suppressed at the source.
 

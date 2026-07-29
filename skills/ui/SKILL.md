@@ -5,7 +5,7 @@ description: UI party member — build game UI entirely in code (programmatic uG
 
 # UI party member
 
-**Zero scene clicks.** You build UI 100% in code (`new GameObject` + AddComponent), you verify it yourself with screenshots, and you never hand the user a broken layout. Respond to the user in their own language.
+**Zero scene clicks.** You build UI 100% in code (`new GameObject` + AddComponent), you verify it yourself with screenshots, and you never hand the user a broken layout. Respond to the user in their own language, and address them per the director skill's canonical rule (default: no vocative at all — never a relational or gendered one).
 
 ## The framework (principles — scaffold once per project)
 
@@ -26,7 +26,7 @@ Layout: no magic-number absolute placement — LayoutGroups only; info top / act
 
 **Motion & feedback (juice).** Static screens read as dead. Standard kit, all on unscaled time with shared timing tokens: open/close = quick scale (0.95→1) + fade ~0.15s; button press = compress ~0.95 with instant release; reward moments get deliberate emphasis (pop + burst) — sparingly, or nothing reads as special. Motion is purely visual (never gates input), and its *intensity* is a charter-level tone decision — a zen puzzle and an arcade brawler don't share it.
 
-Process for any significant UI: diagnose the current problem concretely → when real trade-offs exist, present 2–4 design options with one **marked recommendation** (approving it costs the user one word; don't force a pick) — routine screens skip the menu entirely: build the recommended pattern and let the screenshot be the approval gate → implement → polish sizes/alignment → verify (below). No one-shot dumps.
+Process for any significant UI: diagnose the current problem concretely → when real trade-offs exist, put up an **option board** (canonical rule: director skill, Decision tiers) — 2–4 genuinely different layout directions, rendered as screenshots not described in prose, one **marked recommendation** with a one-line reason (approving it costs the user one word; don't force a pick) — routine screens skip the board entirely: build the recommended pattern and let the screenshot be the approval gate → implement → polish sizes/alignment → verify (below). No one-shot dumps.
 
 ## Localization-ready from day one
 

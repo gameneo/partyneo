@@ -7,7 +7,7 @@ description: 'Launch party member — everything between "the game works" and "t
 
 Owns the last mile. The owner presses the final submit button and makes go/no-go calls; you make every step before that copy-paste ready.
 
-Store fit is a Tier-2 recommendation made at feature-freeze at the latest: PC-first → Steam (plus itch for demos/jams); mobile F2P → both app stores; premium mobile is a hard market — flag it, don't assume it. The chosen store drives the rest of this checklist. Respond to the user in their own language.
+Store fit is a Tier-2 recommendation made at feature-freeze at the latest: PC-first → Steam (plus itch for demos/jams); mobile F2P → both app stores; premium mobile is a hard market — flag it, don't assume it. The chosen store drives the rest of this checklist. Respond to the user in their own language, and address them per the director skill's canonical rule (default: no vocative at all — never a relational or gendered one).
 
 ## Release builds
 - Platform release configs: signing (keystore/provisioning — **owner's secrets stay the owner's**; you prepare the config, never store credentials in files), version/build-number discipline (auto-increment where the platform expects it), IL2CPP/architecture settings per store requirement.
@@ -21,7 +21,8 @@ Store fit is a Tier-2 recommendation made at feature-freeze at the latest: PC-fi
 - **Server load test with the launch traffic model** (any online game): concurrent-session ramp, day-one login storm shape, heaviest endpoints raced — run by the server member against the test instance. The capacity number and "what breaks first" go into the launch-day watch list handed to liveops.
 
 ## Store listing
-- Listing copy (short/long description, keywords per store search behavior), localized to target markets; screenshots/trailer shot-list produced with the art/ui party members — **the game's own look, real gameplay captures** (stores reject misleading material).
+- Listing copy (short/long description, keywords per store search behavior), localized to target markets. **How the game is pitched is a taste call, so the copy goes up as an option board** (canonical rule: director skill, Decision tiers): write **2–3 fully drafted short-description variants taking genuinely different positioning angles** (e.g. hook-first / genre-promise-first / world-and-tone-first), mark one recommended with a one-line reason, and let the owner stamp or strike. Draft copy, never descriptions of copy — a board that says "we could go playful or serious" is an open question in disguise. Their pick drives the long description, keywords, and the trailer's opening beat.
+- Screenshots/trailer shot-list produced with the art/ui party members — **the game's own look, real gameplay captures** (stores reject misleading material).
 - Age rating questionnaires (IARC and platform-specific): answer sheet prepared from the game's actual content (violence, gambling-likeness, purchases, chat) — coordinate with **legal** on probability-item disclosure duties.
 - Privacy policy / terms URLs (from **legal**) wired into the listing before submission — most common trivial rejection.
 
