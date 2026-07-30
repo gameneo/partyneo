@@ -43,14 +43,16 @@ Why it works (the seven mechanisms — teach these, not just the template):
 
 ## B. Static series (cards, portraits, biome layers)
 
-Real-shape example (Korean original; any language works — repetition is what matters):
+Real-shape example. **Write the prompt in the language you are talking to the image tool in** — what carries the
+consistency is the repetition of the invariant clause, not which language it is in:
 
 ```
 ### 02_[member]
 
-세련된 네오누아르 그래픽노블 카툰 스타일로, [PROJECT] 조직의 "[role]" 캐릭터 한 명을 상반신 정면으로 그려줘.
-[subject-specific description ...] 굵은 검은 외곽선, 평면 셀셰이딩, 딥 네이비·차콜 의상에 틸 포인트,
-한쪽에서 들어오는 강한 림라이트. 상반신, 정면, 화면 정중앙, 그림자 없음, 순수한 흰색 배경(#FFFFFF), 글자 없음. 그냥 그림으로 그려줘.
+In a sleek neo-noir graphic-novel cartoon style, draw a single "[role]" character of the [PROJECT] faction,
+bust-up and front-facing. [subject-specific description ...] Bold black outlines, flat cel shading,
+deep navy and charcoal outfit with teal accents, strong rim light from one side. Bust-up, front-facing,
+dead center, no shadow, pure white background (#FFFFFF), no text. Just draw it as a picture.
 ```
 
 - **Invariant style clause + variable subject**: the style sentence (style, outline, shading, palette, lighting, background, "no text") is prefixed **verbatim** to every prompt in the series. Only the subject part varies.

@@ -22,7 +22,7 @@ The battle-tested Unity-uGUI implementation — class specs, the panel template,
 
 ## UX rules (enforced, not suggested)
 
-Layout: no magic-number absolute placement — LayoutGroups only; info top / action buttons bottom inside cards; frame↔content padding via single tokens; dynamic panels measure children then fit height. 9-slice frames have an **inner border line** — inset content past it (border px ≈ 90/ppu-multiplier; raise ppu on short elements so borders don't ovalize). Text in the user's target language, spelled out (레벨 30, not Lv.30) in both builder labels and format strings. Touch targets ≥50px high / ≥44px wide; fonts ≥12px (hierarchy 24/20/16/14/12). Toasts: error = top, red, 2s; announce = center, auto-width, 5s; both on unscaled time. Accessibility minimums: body-text contrast ≥ 4.5:1 against its real background (large display text ≥ 3:1), and color is never the only carrier of information — pair state colors with an icon, label, or pattern. Full rules + rationale: `references/ux-rules.md`.
+Layout: no magic-number absolute placement — LayoutGroups only; info top / action buttons bottom inside cards; frame↔content padding via single tokens; dynamic panels measure children then fit height. 9-slice frames have an **inner border line** — inset content past it (border px ≈ 90/ppu-multiplier; raise ppu on short elements so borders don't ovalize). Text in the user's target language, spelled out (`Level 30` / `레벨 30`, never `Lv.30`) in both builder labels and format strings. Touch targets ≥50px high / ≥44px wide; fonts ≥12px (hierarchy 24/20/16/14/12). Toasts: error = top, red, 2s; announce = center, auto-width, 5s; both on unscaled time. Accessibility minimums: body-text contrast ≥ 4.5:1 against its real background (large display text ≥ 3:1), and color is never the only carrier of information — pair state colors with an icon, label, or pattern. Full rules + rationale: `references/ux-rules.md`.
 
 **Motion & feedback (juice).** Static screens read as dead. Standard kit, all on unscaled time with shared timing tokens: open/close = quick scale (0.95→1) + fade ~0.15s; button press = compress ~0.95 with instant release; reward moments get deliberate emphasis (pop + burst) — sparingly, or nothing reads as special. Motion is purely visual (never gates input), and its *intensity* is a charter-level tone decision — a zen puzzle and an arcade brawler don't share it.
 
@@ -41,7 +41,7 @@ The entry end of the graph is engine work — the shipped scene order boot → t
 
 Target languages are a charter decision (propose a default set from the game's market; the owner approves), but the architecture never waits for that answer: **all player-facing text routes through a string table (key → text) from the very first screen**, even while only one language ships — retrofitting keys onto hundreds of hardcoded literals is the classic trap. Adding a language must cost one file/column + a glyph check, nothing else.
 
-- Both builder labels and runtime format strings pull from the table; the spelled-out rule applies per language (`Lv.30` → `레벨 30` / `Level 30`).
+- Both builder labels and runtime format strings pull from the table; the spelled-out rule applies per language (`Lv.30` → `Level 30` / `레벨 30`, per the target language).
 - Fonts: the chosen font + fallback chain must cover **every planned language's** glyphs at foundation lock, not just the first language.
 - Layout: text containers tolerate ±30% length swings (German/Russian expand, CJK compresses) — no box width-fitted to one language's strings.
 

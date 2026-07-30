@@ -21,14 +21,14 @@ def key_distance(src, dst, hard=90, soft=160, padding=8):
     rgb = data[:, :, :3]
     h, w, _ = data.shape
 
-    # 4코너 10x10 평균 = 배경색
+    # mean of the four 10x10 corners = background colour
     cs = np.concatenate([
         rgb[:10, :10].reshape(-1, 3), rgb[:10, -10:].reshape(-1, 3),
         rgb[-10:, :10].reshape(-1, 3), rgb[-10:, -10:].reshape(-1, 3)])
     bg = cs.mean(0)
 
     dist = np.sqrt(((rgb - bg) ** 2).sum(2))
-    # hard 이하 = 투명, hard~soft = 선형 페이드
+    # at or below hard = transparent; hard..soft = linear fade
     alpha = np.clip((dist - hard) / max(1.0, (soft - hard)), 0, 1)
     data[:, :, 3] = data[:, :, 3] * alpha
 

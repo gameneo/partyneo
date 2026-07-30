@@ -26,11 +26,11 @@ The proven Unity implementation of the ui skill's framework principles. On Godot
 public class MyPanel : UIBase {
     Text title; RectTransform list;
     protected override void Build() {
-        var panel = BuildPopupFrame("MyCanvas", sortOrder:200, width:660, height:900, title:"제목");
+        var panel = BuildPopupFrame("MyCanvas", sortOrder:200, width:660, height:900, title:"Title");
         var col = UILayout.VBox(panel, "Body", spacing:12);
-        title = UILayout.CreateSubtitle(col, "부제");
+        title = UILayout.CreateSubtitle(col, "Subtitle");
         (_, list) = UILayout.CreateScrollView(col, "List");
-        UILayout.CreateButton(col, "확인", OnConfirm);
+        UILayout.CreateButton(col, "Confirm", OnConfirm);
     }
     public override void Show(){ base.Show(); GameEventBus.OnChanged += Refresh; Refresh(); }
     public override void Hide(){ base.Hide(); GameEventBus.OnChanged -= Refresh; }

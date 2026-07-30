@@ -15,7 +15,7 @@
 - **Border sum must fit the element.** Top + bottom border exceeding the element height makes the slices overlap and collapse into what looks like a double bar; either raise `pixelsPerUnitMultiplier` to shrink the border or don't put that frame on that height.
 
 ## Text language
-- All UI strings in the user's target language, spelled out — no abbreviations from dev jargon: `Lv.30→레벨 30`, `XP→경험치`, `HP→체력`, `ATK→공격력`; units too (`/분`, `골드`, `초`, `개`). Replace in **both** builder label strings and runtime format strings. Proper nouns/brands exempt.
+- All UI strings in the user's target language, spelled out — no abbreviations from dev jargon: `Lv.30` → `Level 30` / `레벨 30`, `XP` → `Experience` / `경험치`, `HP` → `Health` / `체력`, `ATK` → `Attack` / `공격력`; units too (`per minute` / `/분`, `Gold` / `골드`, `sec` / `초`). Replace in **both** builder label strings and runtime format strings. Proper nouns/brands exempt.
 - All player-facing strings route through a string table (key → text) from the first screen — hardcoded literals are banned even while only one language ships. Adding a language = one file/column + a glyph-coverage check, never a codebase sweep; containers tolerate ±30% length swings across languages.
 
 ## Safe area / resolution (per-game decision — example values from a portrait game)
@@ -35,7 +35,7 @@
 
 ## Toast policy
 - Error toast: top (anchor ~0.9–0.95), red text, 2s display + 0.5s fade, `sortingOrder 999`.
-- Announce toast: center, `ContentSizeFitter` auto-width, 5s, optional `[공지]` prefix.
+- Announce toast: center, `ContentSizeFitter` auto-width, 5s, optional `[Notice]`-style prefix.
 - Fades run on `WaitForSecondsRealtime` / `unscaledDeltaTime` (work at timescale 0).
 
 ## Design system discipline

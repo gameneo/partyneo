@@ -30,7 +30,7 @@ Four disciplines, four different shapes. Each card: input → activities (owner 
 - **Card B — candidates (when real trade-offs exist)**: AI lays out N real candidates as a grid/board with one marked recommendation; owner picks — or approves the recommendation with one token. Routine screens skip straight to Card C with the recommended pattern.
 - **Card C — polish loop (the body of the work)**: owner's colloquial defect list → AI diagnoses the **root cause in the pipeline** (layout tokens, anchors, padding system — "never fix just this screen") → rebuild → screenshot back. 2–4 rounds typical. Defect frequency order (measured): alignment/anchor/overflow > readability/contrast > size > z-order > ratio > IA > tone > copy.
 - **Card D — sweep & persist**: full tab + overlay traversal at the game's reference resolution (downscaled captures hide defects); repeated corrections (3× = discipline violation) persisted as standing rules; IA doc updated; commit.
-- **Exit gate**: self-sweep clean + owner screenshot verdict ("통과/좋아"-class token).
+- **Exit gate**: self-sweep clean + owner screenshot verdict (a "looks good / ship it"-class token).
 - **Invariants**: screen before polish · screenshot is the only verdict medium · common defects get root-caused system-wide · owner judges, AI generates candidates · art-UI fit is judged on 3 axes (tone / ratio / z-order).
 
 ## TEST/QA stage
