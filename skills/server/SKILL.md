@@ -13,6 +13,7 @@ The server is the game's authority and the owner's money — every rule here was
 - **Single source of truth.** Numbers and contracts live server-side; hunt down client hardcoded literals. Verify SSOT guards by fault injection — deliberately skew a server constant and confirm the guard catches it.
 - **Rejection gates are server-enforced** (version, admission, cheat, maintenance, launch). A client-only gate is bypassed by old or modified clients. Force-update = server boot gate + kicking online old clients so reconnection re-enters the gate.
 - **Boring stack first**: one process (single event loop is fine), reverse proxy in front, SQL DB bound to localhost, cache/bus only when needed. Scale later by sharding **behind an env flag whose absence = 100% old behavior** — big features must roll back with one line.
+- **One authority per value, one channel per display.** A number the server owns reaches the client by exactly one path; no screen may capture it from a second route (a request's return value, a cached snapshot, a broadcast it happens to overhear). Two capture points for one authoritative value is the highest-volume live symptom class there is — the same stat differs between two screens, or the HUD lags the truth — and the fix is always to delete the extra channel, never to sync the two. At every boundary the client crosses (reconnect, process handoff, scene change, screen re-entry) the authoritative snapshot is pushed again before the screen draws; a display that only initializes on connect is stale from the first boundary onward. When a report says "the server is right but the screen is wrong", it is this, and it is a server bug.
 - **Live switches live in the DB**, read per-request (launch gate, exposure flags) — flipping them must not need a restart.
 - **Managed backends (Firebase / Supabase / PlayFab) count as "the server"** — the invariants are stack-agnostic, only where they live changes. Mapping in `references/economy-invariants.md`.
 
@@ -27,6 +28,8 @@ Every server change passes these before it exists as a diff. They are short beca
 The full invariant set — CAS transitions, negative sanitization, the `ON CONFLICT` ordering trap, session ownership, one-shot backfills, schedulers/time, guests-first accounts and deletion duties: **`references/economy-invariants.md`**. Read it before touching currency, items, progress, or accounts.
 
 Compatibility rules in detail, deploy rails, observability foundation, and security/secrets: **`references/deploy-and-compat.md`**. Read it before your first deploy on a project and before any protocol change.
+
+Going from one process to many — workers, shards, replicas, autoscale — invalidates a specific set of assumptions that were invisible and undocumented while there was one: **`references/multiprocess-invariants.md`**. **Read it before the cutover, not after the first duplicate.** Nothing in that class throws: the code compiles, each process is individually correct, and the defect lives in the arithmetic between them, so it reaches players first.
 
 ## Done means deployed and verified
 
