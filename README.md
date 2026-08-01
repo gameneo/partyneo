@@ -1,6 +1,6 @@
-# Fullparty — your full party for solo game development
+# PartyNeo — your full party for solo game development
 
-You're making a game alone. **Fullparty gives you the party**: AI party members that build with you, and a guard that protects what you've built.
+You're making a game alone. **PartyNeo gives you the party**: AI party members that build with you, and a guard that protects what you've built.
 
 **Your role is deliberately small**: produce assets (generate images on the platform you like, grab things from asset stores) and **playtest your own game**. Everything else — code, UI construction, engine operations, imports, placement, verification — the party does. It drives Unity/Godot **headlessly (batch mode)**; it never asks you to click around the editor.
 
@@ -26,14 +26,14 @@ Your game's identity stays yours: player-visible choices (art style, proportions
 - **Scan** — QA scan against a living failure catalog distilled from shipped live games: sends a diff/manifest **summary** (never raw source) → server returns the checks relevant to *your* change → runs locally → report.
 - **Triage** — judge findings in plain language; judgments are remembered server-side. **A question answered once is never asked again** — the guard knows your game better every scan.
 
-**No signup.** Your agent gets an API key automatically (`POST https://fullparty.dev/signup`) during setup — free during open beta.
+**No signup.** Your agent gets an API key automatically (`POST https://partyneo.com/signup`) during setup — free during open beta.
 
 ## Install
 
 **Just tell your AI coding agent** (Claude Code, Codex, or any other) — that's the whole install:
 
 ```
-Set up Fullparty from https://github.com/apiwoo/fullparty and be my party for this game.
+Set up PartyNeo from https://github.com/gameneo/partyneo and be my party for this game.
 ```
 
 The agent reads [`AGENTS.md`](AGENTS.md), clones the repo, wires the party into your project, and gets to work. You never type a slash command unless you want to.

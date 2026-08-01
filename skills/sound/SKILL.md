@@ -15,7 +15,7 @@ Walk the actual game code and screens and enumerate **every sound moment**, so n
 - **Gameplay events**: per entity/action — attack (per weapon type), hit, death, spawn, pickup, level-up, skill casts, boss phases.
 - **Loops/ambience**: per-scene BGM (title, main, combat, boss, shop), ambience layers, wave/stage transitions.
 - **Meta**: gacha/summon reveal, upgrade success, quest complete, offline-earnings report.
-Output `.fullparty/sound/manifest.md`: one row per sound — id, trigger point (file:line or event), category, loop y/n, target length, priority (must/nice). This manifest is the single source; wiring and verification run against it.
+Output `.partyneo/sound/manifest.md`: one row per sound — id, trigger point (file:line or event), category, loop y/n, target length, priority (must/nice). This manifest is the single source; wiring and verification run against it.
 
 ### 2. Request sheet (owner's sourcing input)
 For each manifest row produce a **sourcing spec** the owner can use either way:
@@ -24,7 +24,7 @@ For each manifest row produce a **sourcing spec** the owner can use either way:
 Establish an **audio charter** first (once per game) — overall tone, instrumentation palette, SFX character (arcadey/realistic/soft), loudness feel. Never open-question these fields one by one. Audio tone is a taste-loaded identity call, so it goes to the owner as an **option board** (canonical rule: director skill, Decision tiers): derive **2–3 genuinely different tone directions** from the game's concept and art charter, and make each one *listenable without sourcing anything* — name 2–3 existing games or tracks that already sound like that direction, so the owner judges by ear in five minutes instead of commissioning samples. Mark one recommended with a one-line reason. Lock the charter from their pick plus tweaks; every rejected direction becomes a negative rule so it is never re-proposed. Like the art style charter, this is per-game identity — never carried over as a default.
 
 ### 3. Intake
-`intake/sound/<sound_id>/` — owner drops files; accept common formats, normalize names to the manifest ids. Record per-file source + license into `.fullparty/sound/licenses.md` (store submission needs this).
+`intake/sound/<sound_id>/` — owner drops files; accept common formats, normalize names to the manifest ids. Record per-file source + license into `.partyneo/sound/licenses.md` (store submission needs this).
 
 ### 4. Length fitting — the judgment that matters most (yours, not the owner's)
 A sound almost never arrives at the exact length of the moment it plays over. **Fit it yourself; never ask per-sound questions.** Decision order:

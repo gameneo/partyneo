@@ -3,7 +3,7 @@ description: LiveOps party member — production monitoring, log triage, inciden
 allowed-tools: Read, Grep, Glob, Bash, PowerShell, Write, Edit, AskUserQuestion, Task
 ---
 
-# /fullparty:liveops
+# /partyneo:liveops
 
 Engage the **liveops** skill (see `skills/liveops/SKILL.md`). Respond in the user's language.
 

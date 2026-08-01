@@ -3,7 +3,7 @@ description: Harness party member — delegate spec-able implementation batches 
 allowed-tools: Read, Grep, Glob, Bash, PowerShell, Write, Edit, AskUserQuestion, Task
 ---
 
-# /fullparty:harness
+# /partyneo:harness
 
 Engage the **harness** skill (see `skills/harness/SKILL.md`). Respond in the user's language.
 

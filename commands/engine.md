@@ -3,7 +3,7 @@ description: Engine party member — drive Unity/Godot headlessly (compile gates
 allowed-tools: Read, Grep, Glob, Bash, PowerShell, Write, Edit, Task
 ---
 
-# /fullparty:engine
+# /partyneo:engine
 
 Engage the **engine** skill (see `skills/engine/SKILL.md`). Respond in the user's language.
 

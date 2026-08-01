@@ -4,7 +4,7 @@ Everything below is a measured incident from real delegation sprints. Read this 
 
 ## Pairing presets (owner picks once, at harness setup — Tier 2)
 
-The pipeline is main↔worker; the owner chooses which models fill the two seats. Present these presets **in this recommended order**, propose #1 as the default, and fall back down the list based on what's actually installed/available on the machine. Record the chosen pairing in `harness/RULES.md` (header line) and `.fullparty/progress.md`.
+The pipeline is main↔worker; the owner chooses which models fill the two seats. Present these presets **in this recommended order**, propose #1 as the default, and fall back down the list based on what's actually installed/available on the machine. Record the chosen pairing in `harness/RULES.md` (header line) and `.partyneo/progress.md`.
 
 1. **Claude Fable (main) ↔ Codex 5.6 sol (worker)** — recommended default. Strongest design/review seat + a cross-vendor worker: different vendor = different blind spots, which makes the two-stage bug pipeline's independent investigation genuinely independent. Runs over the CLI invocation runbook below.
 2. **Claude Fable (main) ↔ Claude Opus (worker)** — same-vendor pairing when Codex isn't installed (or its quota is exhausted). The worker runs as an in-harness subagent with a model override — no CLI wiring, no sandbox/ACL traps, shared tooling. The spec contract still applies verbatim (specs + SELF_CHECK, not chat): the discipline is what makes delegation reviewable, regardless of transport.

@@ -1,10 +1,10 @@
 {
   "mcpServers": {
-    "fullparty": {
+    "partyneo": {
       "type": "http",
-      "url": "https://fullparty.dev/mcp",
+      "url": "https://partyneo.com/mcp",
       "headers": {
-        "Authorization": "Bearer ${FULLPARTY_API_KEY}"
+        "Authorization": "Bearer ${PARTYNEO_API_KEY}"
       }
     }
   }

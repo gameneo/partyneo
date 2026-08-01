@@ -1,10 +1,10 @@
 {
-  "name": "fullparty",
-  "description": "Fullparty — your full party for solo game development",
-  "owner": { "name": "apiwoo" },
+  "name": "partyneo",
+  "description": "PartyNeo — your full party for solo game development",
+  "owner": { "name": "gameneo" },
   "plugins": [
     {
-      "name": "fullparty",
+      "name": "partyneo",
       "source": "./",
       "description": "AI party members for making games (art / UI / engine / server) + a QA guard that learns your game.",
       "version": "0.3.0"

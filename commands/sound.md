@@ -3,7 +3,7 @@ description: Sound party member — exhaustive sound-needs sweep, sourcing reque
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit, AskUserQuestion, Task
 ---
 
-# /fullparty:sound
+# /partyneo:sound
 
 Engage the **sound** skill (see `skills/sound/SKILL.md`). Respond in the user's language.
 

@@ -3,7 +3,7 @@ description: Server party member — server-authoritative backend design and bui
 allowed-tools: Read, Grep, Glob, Bash, PowerShell, Write, Edit, AskUserQuestion, Task
 ---
 
-# /fullparty:server
+# /partyneo:server
 
 Engage the **server** skill (see `skills/server/SKILL.md`). Respond in the user's language.
 

@@ -3,7 +3,7 @@ description: Judge the latest scan's findings one at a time (plain language + ch
 allowed-tools: Read, Grep, Glob, AskUserQuestion
 ---
 
-# /fullparty:triage
+# /partyneo:triage
 
 Walk the owner through the latest scan's findings and promote judgments to the server ledger. Respond to the owner in their own language.
 

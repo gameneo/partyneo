@@ -17,7 +17,7 @@ You draft and track; **the owner reviews and adopts** (and consults a profession
 
 ## Compliance register
 
-Keep `.fullparty/legal/register.md` per market: age-rating obligations, youth protection (night-time/spending limits where applicable), refund windows, disclosure duties, marketing claims rules. Each row: obligation → where the game satisfies it → last verified date. The launch party member walks this register before every submission.
+Keep `.partyneo/legal/register.md` per market: age-rating obligations, youth protection (night-time/spending limits where applicable), refund windows, disclosure duties, marketing claims rules. Each row: obligation → where the game satisfies it → last verified date. The launch party member walks this register before every submission.
 
 ## Standing rules
 

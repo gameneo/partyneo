@@ -3,7 +3,7 @@ description: Legal & compliance party member — privacy policy, terms of servic
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit, AskUserQuestion
 ---
 
-# /fullparty:legal
+# /partyneo:legal
 
 Engage the **legal** skill (see `skills/legal/SKILL.md`). Respond in the user's language.
 

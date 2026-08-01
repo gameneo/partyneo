@@ -3,7 +3,7 @@ description: UI party member — build game UI entirely in code (no scene editin
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit, AskUserQuestion, Task
 ---
 
-# /fullparty:ui
+# /partyneo:ui
 
 Engage the **ui** skill (see `skills/ui/SKILL.md`). Respond in the user's language.
 
